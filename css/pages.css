@@ -1,0 +1,93 @@
+/* ==========================================================================
+   WAEI — paged layout + icon tab bar
+   ========================================================================== */
+[hidden] { display: none !important; }
+:root { --tabbar-h: 70px; }
+
+/* header becomes two rows: brand/actions + icon tabs */
+.header-inner { height: 68px; }
+.tabbar { border-top: 1px solid var(--line); }
+.header:not(.is-solid) .tabbar { border-top-color: rgba(248, 243, 233, .14); }
+.tabbar-inner { display: flex; gap: 4px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; padding-block: 6px; }
+.tabbar-inner::-webkit-scrollbar { display: none; }
+.tab { flex: 1 0 auto; min-width: 76px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 8px 8px; border-radius: 12px; color: var(--text-2); position: relative; transition: background-color .25s, color .25s; }
+.tab-ico { width: 34px; height: 30px; border-radius: 10px; display: grid; place-items: center; transition: .25s var(--ease); }
+.tab-ico svg { width: 20px; height: 20px; }
+.tab-lbl { font-size: 12.5px; font-weight: 700; white-space: nowrap; line-height: 1.2; }
+.tab:hover { color: var(--accent); background: rgba(165, 28, 48, .05); }
+.tab.on { color: var(--accent); }
+.tab.on .tab-ico { background: var(--shemagh); color: var(--ivory); box-shadow: 0 6px 16px -8px rgba(165, 28, 48, .9); }
+.tab.on::after { content: ""; position: absolute; bottom: -6px; inset-inline: 22%; height: 3px; border-radius: 3px 3px 0 0; background: var(--shemagh); }
+:root[data-theme="dark"] .tab.on { color: #F0C9A0; }
+.header:not(.is-solid) .tab { color: rgba(248, 243, 233, .82); }
+.header:not(.is-solid) .tab:hover { background: rgba(248, 243, 233, .1); color: #fff; }
+.header:not(.is-solid) .tab.on { color: #fff; }
+.header:not(.is-solid) .tabbar { background: linear-gradient(180deg, rgba(28, 18, 14, .35), rgba(28, 18, 14, .15)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+/* home hero clears the taller header */
+.hero-content { padding-top: 200px; }
+
+/* inner pages: content starts below the header, first section tighter */
+body:not([data-page="home"]) #main { padding-top: calc(68px + var(--tabbar-h)); }
+body:not([data-page="home"]) #main > section:not([hidden]) ~ section:not([hidden]) { padding-top: clamp(48px, 6vw, 80px); }
+body:not([data-page="home"]) #main > section.section:not([hidden]) { padding-top: clamp(44px, 5vw, 72px); }
+body:not([data-page="home"]) #main > section + section.section:not([hidden]):not(:first-of-type) { border-top: 1px solid var(--line); }
+body[data-page="home"] #pageNext { display: none; }
+
+/* page transition */
+#main.page-in > section:not([hidden]), #main.page-in > #stats:not([hidden]) { animation: pagein .55s var(--ease) both; }
+@keyframes pagein { from { opacity: 0; transform: translateY(14px); } }
+
+/* previous / next page */
+#pageNext { padding-block: 8px clamp(48px, 6vw, 80px); }
+.page-next { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pn-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); transition: .3s var(--ease); }
+.pn-card:hover { border-color: var(--shemagh); transform: translateY(-3px); box-shadow: var(--shadow); }
+.pn-next { justify-content: flex-end; text-align: end; grid-column: 2; }
+.pn-next .pn-ico { order: 2; } .pn-next .pn-arrow { order: 3; }
+.pn-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(165, 28, 48, .08); color: var(--shemagh); flex: none; }
+:root[data-theme="dark"] .pn-ico { color: #EAA2AE; background: rgba(201, 48, 74, .14); }
+.pn-ico svg { width: 22px; height: 22px; }
+.pn-card small { display: block; font-size: 12.5px; color: var(--muted); }
+.pn-card b { display: block; font-family: var(--f-display); font-size: 18px; margin-top: 2px; }
+.pn-arrow { width: 18px; height: 18px; color: var(--muted); flex: none; }
+html[dir="rtl"] .pn-arrow.ico-dir { transform: scaleX(-1); }
+html[dir="ltr"] .pn-arrow.ico-rev { transform: scaleX(-1); }
+.pn-prev .pn-arrow { order: -1; }
+
+/* the burger / text nav are gone */
+.burger, .nav { display: none !important; }
+
+@media (max-width: 1180px) {
+  .tabbar-inner { justify-content: flex-start; }
+  .tab { min-width: 72px; }
+}
+@media (max-width: 640px) {
+  :root { --tabbar-h: 64px; }
+  .header-inner { height: 60px; }
+  body:not([data-page="home"]) #main { padding-top: calc(60px + var(--tabbar-h)); }
+  .tab { min-width: 66px; padding: 6px 4px 7px; }
+  .tab-ico { width: 30px; height: 26px; }
+  .tab-ico svg { width: 18px; height: 18px; }
+  .tab-lbl { font-size: 11px; }
+  .hero-content { padding-top: 170px; }
+  .page-next { grid-template-columns: 1fr; }
+  .pn-next { grid-column: auto; }
+  .pn-card b { font-size: 16px; }
+}
+
+/* agent registry card + scenario picker (inside the existing dark network card) */
+.net-info .ni-algos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.net-info .ni-algos .chip { background: rgba(248, 243, 233, .06); border-color: rgba(213, 180, 141, .22); color: #F0C9A0; height: 24px; }
+.net-info .ni-row { display: grid; grid-template-columns: 118px 1fr; gap: 10px; font-size: 12.5px; color: rgba(248, 243, 233, .8); margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(213, 180, 141, .16); }
+.net-info .ni-row em { font-style: normal; color: var(--sand); font-weight: 700; }
+.net-select { height: 38px; border-radius: 10px; padding-inline: 12px; background: rgba(248, 243, 233, .08); color: #F8F3E9; border: 1px solid rgba(213, 180, 141, .3); font: 600 13.5px var(--f-ui); flex: 1; min-width: 0; }
+.net-select option { color: #30251F; background: #F8F3E9; }
+.net-controls { align-items: center; }
+@media (max-width: 640px) { .net-info .ni-row { grid-template-columns: 1fr; gap: 2px; } }
+
+html[dir="rtl"] .exec-log { direction: rtl; text-align: right; font-family: "Tajawal", var(--f-mono); font-size: 13.5px; line-height: 1.9; }
+.exec-log .code { display: block; direction: ltr; text-align: left; unicode-bidi: isolate; font-family: var(--f-mono); font-size: 11.5px; line-height: 1.7; margin: 2px 0; }
+
+/* network alone in its section */
+#agents .agents { grid-template-columns: 1fr; max-width: 760px; margin-inline: auto; }

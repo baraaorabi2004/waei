@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>وعي — منصة الامتثال التنظيمي الذكية</title>
+<meta name="description" content="وعي | WAEI — Adaptive Evidence-Driven Regulatory Compliance Platform. جذور أردنية، وذكاء يصنع مستقبل الامتثال.">
+<meta name="theme-color" content="#741C2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(45 20 20)'%3E%3Crect x='6' y='6' width='12' height='12' fill='%23A51C30'/%3E%3Crect x='22' y='6' width='12' height='12' fill='%23E2B3B9'/%3E%3Crect x='6' y='22' width='12' height='12' fill='%23E2B3B9'/%3E%3Crect x='22' y='22' width='12' height='12' fill='%23A51C30'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=21">
+<link rel="stylesheet" href="css/centers.css?v=21">
+<link rel="stylesheet" href="css/pages.css?v=21">
+<script>
+  /* apply saved theme/lang before paint */
+  (function () { try { var t = localStorage.getItem('waei-theme'); if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 40 40"><g transform="rotate(45 20 20)">
+      <rect x="6.2" y="6.2" width="5.6" height="5.6" fill="#A51C30"/><rect x="13.2" y="6.2" width="5.6" height="5.6" fill="#E2B3B9"/><rect x="20.2" y="6.2" width="5.6" height="5.6" fill="#A51C30"/><rect x="27.2" y="6.2" width="5.6" height="5.6" fill="#E2B3B9"/>
+      <rect x="6.2" y="13.2" width="5.6" height="5.6" fill="#E2B3B9"/><rect x="13.2" y="13.2" width="5.6" height="5.6" fill="#A51C30"/><rect x="20.2" y="13.2" width="5.6" height="5.6" fill="#E2B3B9"/><rect x="27.2" y="13.2" width="5.6" height="5.6" fill="#A51C30"/>
+      <rect x="6.2" y="20.2" width="5.6" height="5.6" fill="#A51C30"/><rect x="13.2" y="20.2" width="5.6" height="5.6" fill="#E2B3B9"/><rect x="20.2" y="20.2" width="5.6" height="5.6" fill="#A51C30"/><rect x="27.2" y="20.2" width="5.6" height="5.6" fill="#E2B3B9"/>
+      <rect x="6.2" y="27.2" width="5.6" height="5.6" fill="#E2B3B9"/><rect x="13.2" y="27.2" width="5.6" height="5.6" fill="#A51C30"/><rect x="20.2" y="27.2" width="5.6" height="5.6" fill="#E2B3B9"/><rect x="27.2" y="27.2" width="5.6" height="5.6" fill="#A51C30"/>
+    </g></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zm14 0l-3 7a3 3 0 0 0 6 0l-3-7z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.3 2.3L15.5 9.8"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-5h6v5M9 11h.01M15 11h.01"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7l7.3.3M7.2 8.2l3.7 7.6M16.9 9.3l-3.7 6.6"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3v.2A3 3 0 0 0 4 10a3 3 0 0 0 1 2.3A3 3 0 0 0 6 18a3 3 0 0 0 3 2 2.5 2.5 0 0 0 3-2.4V6a2.5 2.5 0 0 0-3-2zM15 4a3 3 0 0 1 3 3v.2A3 3 0 0 1 20 10a3 3 0 0 1-1 2.3A3 3 0 0 1 18 18a3 3 0 0 1-3 2 2.5 2.5 0 0 1-3-2.4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4L2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M12 13v3l2 1"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 11l2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-userplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></symbol>
+    <symbol id="i-face" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 9h14v11H5z"/><path d="M4 9h16V6H4z" fill="currentColor" fill-opacity=".35"/><path d="M9 13h1M14 13h1M10 17h4" stroke-linecap="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></symbol>
+  </defs>
+</svg>
+
+<a class="sr-only" href="#main" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#home" class="logo" aria-label="وعي WAEI">
+      <svg class="logo-mark"><use href="#logo"/></svg>
+      <span class="logo-text"><span class="logo-ar">وعي</span><span class="logo-en">WAEI</span></span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn lang-btn" id="langBtn" aria-label="Switch language"><span class="mono">EN</span></button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle Heritage Light / Desert Night">
+        <svg class="theme-ico-sun"><use href="#i-moon"/></svg><svg class="theme-ico-moon"><use href="#i-sun"/></svg>
+      </button>
+      <button class="btn btn-outline btn-sm hide-md" data-demo data-en="Cinematic Demo">العرض السينمائي</button>
+      <a href="#cta" class="btn btn-primary btn-sm hide-sm" data-en="Request Access">اطلب الوصول</a>
+    </div>
+  </div>
+  <nav class="tabbar" aria-label="Primary">
+    <div class="container tabbar-inner" id="tabbar">
+      <a href="#/home" class="tab" data-page="home"><span class="tab-ico"><svg><use href="#i-home"/></svg></span><span class="tab-lbl" data-en="Home">الرئيسية</span></a>
+      <a href="#/platform" class="tab" data-page="platform"><span class="tab-ico"><svg><use href="#i-grid"/></svg></span><span class="tab-lbl" data-en="Platform">المنصة</span></a>
+      <a href="#/onboarding" class="tab" data-page="onboarding"><span class="tab-ico"><svg><use href="#i-userplus"/></svg></span><span class="tab-lbl" data-en="Get started">ابدأ</span></a>
+      <a href="#/dashboard" class="tab" data-page="dashboard"><span class="tab-ico"><svg><use href="#i-chart"/></svg></span><span class="tab-lbl" data-en="Dashboard">لوحة التحكم</span></a>
+      <a href="#/regulatory" class="tab" data-page="regulatory"><span class="tab-ico"><svg><use href="#i-scale"/></svg></span><span class="tab-lbl" data-en="Regulation">التشريعات</span></a>
+      <a href="#/twin" class="tab" data-page="twin"><span class="tab-ico"><svg><use href="#i-graph"/></svg></span><span class="tab-lbl" data-en="Digital twin">التوأم الرقمي</span></a>
+      <a href="#/agents" class="tab" data-page="agents"><span class="tab-ico"><svg><use href="#i-cpu"/></svg></span><span class="tab-lbl" data-en="AI network">شبكة الذكاء</span></a>
+      <a href="#/waai" class="tab" data-page="waai"><span class="tab-ico"><svg><use href="#i-face"/></svg></span><span class="tab-lbl" data-en="WAAI">واعي</span></a>
+      <a href="#/simulation" class="tab" data-page="simulation"><span class="tab-ico"><svg><use href="#i-flask"/></svg></span><span class="tab-lbl" data-en="Simulation">المحاكاة</span></a>
+      <a href="#/documents" class="tab" data-page="documents"><span class="tab-ico"><svg><use href="#i-file"/></svg></span><span class="tab-lbl" data-en="Documents">الوثائق والأدلة</span></a>
+      <a href="#/identity" class="tab" data-page="identity"><span class="tab-ico"><svg><use href="#i-globe"/></svg></span><span class="tab-lbl" data-en="Identity">الهوية</span></a>
+    </div>
+  </nav>
+</header>
+
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-scene" id="heroScene"><canvas class="px-canvas" data-scene="petra" aria-label="Pixel art of Al-Khazneh, Petra"></canvas></div>
+  <div class="container hero-content">
+    <div class="hero-copy">
+      <span class="kicker">Jordanian Heritage · Intelligent Future</span>
+      <h1 class="hero-title" data-en="Jordanian roots. <span class='accent'>Intelligence</span> that shapes the future of compliance.">جذور أردنية، و<span class="accent">ذكاء</span> يصنع مستقبل الامتثال.</h1>
+      <p class="hero-sub" data-en="WAEI helps organisations understand the legislation that applies to them, verify their compliance with evidence, anticipate risk, and make sound, explainable decisions.">منصة ذكية تساعد المؤسسات على فهم التشريعات المنطبقة عليها، والتحقق من امتثالها بالأدلة، واستباق المخاطر، واتخاذ قرارات مبنية على الأدلة وقابلة للتفسير.</p>
+      <div class="hero-cta">
+        <a href="#platform" class="btn btn-primary" data-en="Explore the platform">استكشف المنصة</a>
+        <button class="btn btn-line-light" data-demo><svg><use href="#i-play"/></svg><span data-en="See how it works">شاهد كيف تعمل</span></button>
+      </div>
+      <div class="hero-meta">
+        <span class="chip chip--mono">Adaptive · Evidence-Driven</span>
+        <span class="chip" data-en="Arabic RTL &amp; English LTR">عربي وإنجليزي</span>
+        <span class="chip chip--mono">WCAG 2.2 AA</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-badge"><span></span>PIXEL ART · PETRA · AL-KHAZNEH</div>
+</section>
+
+<!-- stats -->
+<div class="container stats" id="stats">
+  <div class="stats-card reveal">
+    <div class="stat"><div class="stat-num"><span data-count="30">0</span></div><div class="stat-en">Product Features</div></div>
+    <div class="stat"><div class="stat-num"><span data-count="12">0</span></div><div class="stat-en">ARC Algorithms</div></div>
+    <div class="stat"><div class="stat-num"><span data-count="21">0</span></div><div class="stat-en">AI Agents</div></div>
+    <div class="stat-cta">
+      <p data-en="WAEI — Today’s awareness, tomorrow’s safety.">وعي اليوم، أمان الغد.</p>
+      <button class="btn btn-light btn-sm" data-demo><svg><use href="#i-play"/></svg><span data-en="Watch the story">شاهد القصة</span></button>
+    </div>
+  </div>
+  <p class="stats-note" data-en="The approved project scope — not the number of features already implemented in code.">نطاق المشروع المعتمد، وليس عدد الخصائص المنفذة برمجيًا.</p>
+</div>
+
+<!-- ============ JOURNEY ============ -->
+<section class="section" id="journey">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="kicker">From Legislation to Decision</span>
+      <h2 class="section-title" data-en="From legislation <em>to decision</em>">من التشريع <em>إلى القرار</em></h2>
+      <p class="section-lead" data-en="WAEI doesn’t just answer legal questions. It understands your organisation, maps its obligations, monitors its state and reassesses it whenever the law changes.">وعي ما بيكتفي بالإجابة عن سؤال قانوني؛ هو بيفهم مؤسستك، ويحدد التزاماتها، ويتابع حالتها، ويعيد تقييمها كلما تغيّر التشريع.</p>
+    </div>
+    <div class="journey-grid">
+      <article class="f-card reveal">
+        <div class="f-ico"><svg><use href="#i-scale"/></svg></div>
+        <h3>Regulatory Intelligence</h3><div class="f-ar" data-en="Applicability · change · impact">الانطباق · التغيير · الأثر</div>
+        <p data-en="Determines which laws, regulations and instructions apply to your activity — with reasons, exceptions and effective dates.">يحدد التشريعات والأنظمة والتعليمات المنطبقة على نشاطك، مع أسباب الانطباق والاستثناءات وتواريخ السريان.</p>
+        <div class="f-algos"><span class="chip chip--mono">L-ARA</span><span class="chip chip--mono">L-TRE</span><span class="chip chip--mono">L-RIP</span></div>
+      </article>
+      <article class="f-card reveal reveal-d1">
+        <div class="f-ico"><svg><use href="#i-graph"/></svg></div>
+        <h3>Compliance Digital Twin</h3><div class="f-ar" data-en="A living model of your organisation">نموذج حيّ لمؤسستك</div>
+        <p data-en="A live map linking departments, obligations, evidence and risk, so you can see the impact of every change before it happens.">خريطة حيّة تربط الأقسام بالالتزامات والأدلة والمخاطر، لتشوف أثر أي تغيير قبل ما يصير.</p>
+        <div class="f-algos"><span class="chip chip--mono">L-RIP</span><span class="chip chip--mono">L-ESI</span></div>
+      </article>
+      <article class="f-card reveal reveal-d2">
+        <div class="f-ico"><svg><use href="#i-shield"/></svg></div>
+        <h3>Privacy &amp; Security</h3><div class="f-ar" data-en="PrivacyGuard · third-party risk">حماية البيانات · مخاطر الموردين</div>
+        <p data-en="Personal-data compliance, supplier risk auditing and cybersecurity clauses — with privacy-aware routing of every request.">امتثال حماية البيانات الشخصية، وتدقيق مخاطر الموردين، وبنود الأمن السيبراني، مع توجيه آمن لكل عملية معالجة.</p>
+        <div class="f-algos"><span class="chip chip--mono">L-PUR</span><span class="chip chip--mono">L-SDI</span></div>
+      </article>
+      <article class="f-card reveal reveal-d3">
+        <div class="f-ico"><svg><use href="#i-brain"/></svg></div>
+        <h3>Adaptive Intelligence</h3><div class="f-ar" data-en="Verify · abstain · learn">تحقّق · امتنع · تعلّم</div>
+        <p data-en="Detects hallucinated legal claims, abstains when information is insufficient, and learns only from expert-approved cases.">يكشف الادعاءات القانونية غير المدعومة، ويمتنع عند عدم كفاية المعلومات، ويتعلم فقط من الحالات المعتمدة من المختصين.</p>
+        <div class="f-algos"><span class="chip chip--mono">L-LCR</span><span class="chip chip--mono">L-MAV</span><span class="chip chip--mono">L-CAL</span></div>
+      </article>
+    </div>
+
+    <div class="pipeline reveal" id="pipeline" aria-label="Decision pipeline">
+      <div class="pipe-step"><div class="pn">01</div><div class="pt" data-en="Legislation">التشريع</div><div class="pe">Legislation</div></div>
+      <div class="pipe-step"><div class="pn">02</div><div class="pt" data-en="Applicability">الانطباق</div><div class="pe">Applicability</div></div>
+      <div class="pipe-step"><div class="pn">03</div><div class="pt" data-en="Obligations">الالتزامات</div><div class="pe">Obligations</div></div>
+      <div class="pipe-step"><div class="pn">04</div><div class="pt" data-en="Evidence">الأدلة</div><div class="pe">Evidence</div></div>
+      <div class="pipe-step"><div class="pn">05</div><div class="pt" data-en="Risk">المخاطر</div><div class="pe">Risk</div></div>
+      <div class="pipe-step"><div class="pn">06</div><div class="pt" data-en="Remediation">المعالجة</div><div class="pe">Remediation</div></div>
+      <div class="pipe-step"><div class="pn">07</div><div class="pt" data-en="Human review">المراجعة البشرية</div><div class="pe">Human Review</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PILLARS ============ -->
+<section class="section section--dark shemagh-field" id="pillars">
+  <div class="container pillars">
+    <div>
+      <div class="section-head reveal">
+        <span class="kicker">Three Strengths</span>
+        <h2 class="section-title" data-en="Science, engineering, and a <em style='color:#F0C9A0'>Jordanian</em> soul">علم، وهندسة، و<em style="color:#F0C9A0">روح أردنية</em></h2>
+        <p class="section-lead" data-en="Jordanian identity is an authentic part of WAEI’s character — not just a background for the website.">الهوية الأردنية جزء أصيل من شخصية وعي، مش مجرد خلفية للموقع.</p>
+      </div>
+      <div class="pillar-list">
+        <div class="pillar reveal"><div class="pillar-n">01</div><div><h3>Scientific Intelligence</h3><p data-en="Algorithms, models, legal reasoning and adaptive learning.">الخوارزميات، النماذج، الاستدلال القانوني، والتعلم التكيفي.</p></div></div>
+        <div class="pillar reveal reveal-d1"><div class="pillar-n">02</div><div><h3>Engineering Excellence</h3><p data-en="Security, privacy, architecture and decision verification.">الأمان، الخصوصية، المعمارية، والتحقق من القرارات.</p></div></div>
+        <div class="pillar reveal reveal-d2"><div class="pillar-n">03</div><div><h3>Jordanian Visual Experience</h3><p data-en="The shemagh, Petra, earthy colours, animation, simulation and WAAI, our guide.">الشماغ، البتراء، الألوان الترابية، الأنيميشن، المحاكاة، وشخصية واعي.</p></div></div>
+      </div>
+    </div>
+    <div class="motion-card reveal reveal-d1">
+      <div class="mc-head"><div><div class="mc-title">Intelligence in Motion</div><div class="mc-sub">Animated connections · Document scanning · Agent activity</div></div><span class="chip chip--mono" style="background:rgba(248,243,233,.06);color:#D5B48D;border-color:rgba(213,180,141,.2)">LIVE</span></div>
+      <svg class="motion-svg" viewBox="0 0 440 340">
+        <defs><radialGradient id="coreG"><stop offset="0" stop-color="#C02640"/><stop offset="1" stop-color="#8E1729"/></radialGradient></defs>
+        <g fill="none" stroke="#D5B48D" stroke-opacity=".55" stroke-width="1.6">
+          <path id="p1" class="flow" d="M110 92 C160 110 180 140 205 158"/>
+          <path id="p2" class="flow" d="M330 92 C280 110 260 140 235 158"/>
+          <path id="p3" class="flow" d="M110 262 C160 240 180 210 205 192"/>
+          <path id="p4" class="flow" d="M330 262 C280 240 260 210 235 192"/>
+        </g>
+        <circle r="4" fill="#F0C9A0" class="packet" style="offset-path:path('M110 92 C160 110 180 140 205 158')"/>
+        <circle r="4" fill="#F0C9A0" class="packet" style="offset-path:path('M235 158 C260 140 280 110 330 92');animation-delay:.6s"/>
+        <circle r="4" fill="#F0C9A0" class="packet" style="offset-path:path('M205 192 C180 210 160 240 110 262');animation-delay:1.2s"/>
+        <circle r="4" fill="#F0C9A0" class="packet" style="offset-path:path('M235 192 C260 210 280 240 330 262');animation-delay:1.8s"/>
+        <!-- core -->
+        <circle cx="220" cy="175" r="62" fill="none" stroke="#B39359" stroke-opacity=".35" class="pulse"/>
+        <circle cx="220" cy="175" r="52" fill="#2E231E" stroke="#B39359" stroke-width="1.5"/>
+        <circle cx="220" cy="175" r="44" fill="url(#coreG)"/>
+        <text x="220" y="171" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="17" fill="#F8F3E9">WAEI</text>
+        <text x="220" y="190" text-anchor="middle" font-family="Inter" font-weight="600" font-size="10" letter-spacing="1.5" fill="#F0C9A0">AI CORE</text>
+        <!-- documents -->
+        <g transform="translate(78 48)"><rect width="56" height="68" rx="6" fill="#F8F3E9"/><rect x="12" y="16" width="32" height="3" rx="1.5" fill="#B66E50"/><rect x="12" y="27" width="32" height="3" rx="1.5" fill="#B66E50"/><rect x="12" y="38" width="24" height="3" rx="1.5" fill="#B66E50"/><rect x="6" y="10" width="44" height="2" fill="#A51C30" class="scanline" opacity=".8"/></g>
+        <text x="106" y="134" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="12" fill="#E7D7C3">Documents</text>
+        <!-- verification -->
+        <g transform="translate(330 70)"><circle r="28" fill="#741C2B" stroke="#D5B48D" stroke-width="2"/><path d="M-11 0 l7 7 l15 -15" stroke="#F8F3E9" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+        <text x="330" y="118" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="12" fill="#E7D7C3">Verification</text>
+        <!-- privacy -->
+        <g transform="translate(106 270)"><circle r="28" fill="#817052" stroke="#D5B48D" stroke-width="2"/><path d="M0 -14 l11 4 v7 c0 7 -5 11 -11 13 c-6 -2 -11 -6 -11 -13 v-7 z" fill="none" stroke="#F8F3E9" stroke-width="2.5"/></g>
+        <text x="106" y="318" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="12" fill="#E7D7C3">Privacy</text>
+        <!-- risk -->
+        <g transform="translate(330 270)"><circle r="28" fill="#B66E50" stroke="#D5B48D" stroke-width="2"/><path class="risk-line" d="M-13 9 l8 -9 l6 5 l12 -14" stroke="#F8F3E9" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <text x="330" y="318" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="12" fill="#E7D7C3">Risk</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATFORM MODULES ============ -->
+<section class="section" id="platform">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">8 Modules · 30 Features · 12 Algorithms</span>
+      <h2 class="section-title" data-en="One platform. <em>Eight intelligence centres.</em>">منصة واحدة، <em>ثمانية مراكز ذكاء</em></h2>
+      <p class="section-lead" data-en="The 30 approved features are organised into clear centres instead of scattering users across 30 menu items. This is an organisation of scope — nothing added, nothing removed.">نظّمنا الخصائص الثلاثين المعتمدة ضمن مراكز واضحة، بدل ما نشتت المستخدم بثلاثين عنصرًا بالقائمة. هذا تنظيم للنطاق، لا إضافة ولا حذف.</p>
+    </div>
+    <div class="modules">
+      <div class="mod-tabs" id="modTabs" role="tablist"></div>
+      <div class="mod-panel reveal" id="modPanel" role="tabpanel">
+        <div class="mod-hero"><canvas class="px-canvas" id="modScene" data-scene="citadel"></canvas>
+          <div class="mod-hero-txt"><div class="mono" id="modCode">MODULE 01</div><h3 id="modTitle"></h3></div>
+        </div>
+        <div class="mod-body">
+          <p class="mod-desc" id="modDesc"></p>
+          <div class="feat-list" id="modFeats"></div>
+          <div class="mod-algos" id="modAlgos"></div>
+        </div>
+      </div>
+    </div>
+    <div class="frameworks">
+      <div class="fw reveal"><div class="mono">#29 · FRAMEWORK</div><h4>Jordanian Regulatory Compliance Framework</h4><p data-en="The eight Jordanian compliance cases — from beneficial ownership to e-invoicing.">إطار حالات الامتثال الأردنية الثماني، من المستفيد الحقيقي إلى الفوترة الإلكترونية.</p></div>
+      <div class="fw reveal reveal-d1"><div class="mono">#30 · FRAMEWORK</div><h4>Technical Architecture &amp; AI Intelligence Framework</h4><p data-en="Architecture, models, algorithms, agents, security, privacy, learning and scientific evaluation (JRC-Bench).">المعمارية، النماذج، الخوارزميات، الوكلاء، الأمن، الخصوصية، التعلم والتقييم العلمي (JRC-Bench).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONBOARDING (interactive model) ============ -->
+<section class="section section--tint" id="onboarding">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Interactive Onboarding · 6 Steps</span>
+      <h2 class="section-title" data-en="Your organisation’s workspace, <em>ready in six steps</em>">مساحة عمل مؤسستك، <em>جاهزة بست خطوات</em></h2>
+      <p class="section-lead" data-en="Try the buttons, choose your organisation type, move between steps and switch between day and night. WAAI walks with you and asks only the questions that matter (L-QIE).">جرّب الأزرار، واختر نوع المؤسسة، وتنقّل بين المراحل، وبدّل بين الوضع الليلي والنهاري. واعي بيرافقك خطوة بخطوة، وبيسأل بس الأسئلة المهمة (L-QIE).</p>
+    </div>
+
+    <div class="dash wiz reveal" id="wiz">
+      <div class="dash-top wiz-top">
+        <svg class="logo-mark"><use href="#logo"/></svg>
+        <div class="wiz-brand"><b data-en="WAEI">وعي</b><span>Jordanian Regulatory Intelligence</span></div>
+        <div class="dt-actions"><button class="dt-btn" id="wizTheme" aria-label="Toggle day / night"><svg><use href="#i-moon"/></svg></button></div>
+      </div>
+      <div class="stripe-band" aria-hidden="true"></div>
+
+      <ol class="wiz-steps" id="wizSteps"></ol>
+
+      <div class="wiz-body">
+        <form class="wiz-card" id="wizForm" novalidate>
+          <!-- step 1: account -->
+          <fieldset class="wiz-pane" data-step="0">
+            <legend class="sr-only">Account</legend>
+            <h3 data-en="Welcome to WAEI">أهلاً بك في وعي</h3>
+            <p class="wiz-sub" data-en="Start your journey towards a more aware organisational compliance.">ابدأ رحلتك نحو امتثال مؤسسي أكثر وعياً.</p>
+            <label class="fld"><span data-en="Full name">الاسم الكامل</span><input type="text" id="wName" autocomplete="name" placeholder="الاسم الكامل" data-ph-en="Full name"><small class="err" data-en="Please enter your name.">يرجى إدخال الاسم.</small></label>
+            <label class="fld"><span data-en="Work email">البريد الإلكتروني للعمل</span><input type="email" id="wEmail" autocomplete="email" placeholder="name@company.com" dir="ltr"><small class="err" data-en="Please enter a valid work email.">يرجى إدخال بريد إلكتروني صحيح.</small></label>
+            <label class="fld"><span data-en="Your role in the organisation">دورك داخل المؤسسة</span>
+              <select id="wRole">
+                <option value="cco" data-en="Compliance officer">مسؤول الامتثال</option>
+                <option value="legal" data-en="Legal manager">مدير الشؤون القانونية</option>
+                <option value="exec" data-en="Executive">مدير تنفيذي</option>
+                <option value="ciso" data-en="Information security officer">مسؤول أمن المعلومات</option>
+                <option value="audit" data-en="Internal auditor">مدقق داخلي</option>
+              </select></label>
+            <div class="wiz-note" data-en="Demo model: actual account creation and identity verification are not connected to a server.">نموذج تجريبي؛ إنشاء الحساب الفعلي والتحقق من الهوية غير متصلين بالخادم.</div>
+          </fieldset>
+
+          <!-- step 2: organisation type -->
+          <fieldset class="wiz-pane" data-step="1">
+            <legend class="sr-only">Organisation type</legend>
+            <h3 data-en="What type is your organisation?">شو نوع مؤسستك؟</h3>
+            <p class="wiz-sub" data-en="The type determines the starting set of legislation and obligations.">النوع بحدد نقطة البداية للتشريعات والالتزامات المحتملة.</p>
+            <div class="opt-grid" id="orgTypes" role="radiogroup"></div>
+          </fieldset>
+
+          <!-- step 3: organisation data -->
+          <fieldset class="wiz-pane" data-step="2">
+            <legend class="sr-only">Organisation data</legend>
+            <h3 data-en="Organisation data">بيانات المؤسسة</h3>
+            <p class="wiz-sub" data-en="A few facts help the Applicability Engine (L-ARA) narrow what applies to you.">معلومات بسيطة بتساعد محرك الانطباق (L-ARA) يحدد اللي بنطبق عليك.</p>
+            <div class="fld-row">
+              <label class="fld"><span data-en="Organisation name">اسم المؤسسة</span><input type="text" id="wOrg" placeholder="مثال: شركة البتراء للتقنية" data-ph-en="e.g. Petra Tech Ltd."></label>
+              <label class="fld"><span data-en="Economic sector">القطاع الاقتصادي</span>
+                <select id="wSector">
+                  <option value="tech" data-en="Technology &amp; software">التكنولوجيا والبرمجيات</option>
+                  <option value="fin" data-en="Financial services">الخدمات المالية</option>
+                  <option value="health" data-en="Healthcare">الرعاية الصحية</option>
+                  <option value="trade" data-en="Trade &amp; retail">التجارة والتجزئة</option>
+                  <option value="ind" data-en="Industry">الصناعة</option>
+                  <option value="edu" data-en="Education">التعليم</option>
+                </select></label>
+            </div>
+            <label class="fld"><span><span data-en="Number of employees">عدد الموظفين</span> · <b class="mono" id="wEmpV">45</b></span><input type="range" id="wEmp" min="1" max="500" value="45"></label>
+            <div class="toggles" id="wToggles">
+              <label class="tgl"><input type="checkbox" data-k="pii" checked><span class="sw-ui"></span><span data-en="Processes personal data">تعالج بيانات شخصية</span></label>
+              <label class="tgl"><input type="checkbox" data-k="vendors" checked><span class="sw-ui"></span><span data-en="Relies on external vendors / cloud">تعتمد على موردين أو خدمات سحابية</span></label>
+              <label class="tgl"><input type="checkbox" data-k="labour"><span class="sw-ui"></span><span data-en="Employs non-Jordanian workers">توظف عمالة غير أردنية</span></label>
+              <label class="tgl"><input type="checkbox" data-k="invoice" checked><span class="sw-ui"></span><span data-en="Issues e-invoices">تصدر فواتير إلكترونية</span></label>
+              <label class="tgl"><input type="checkbox" data-k="licence"><span class="sw-ui"></span><span data-en="Requires a professional licence">تحتاج ترخيصًا مهنيًا</span></label>
+            </div>
+          </fieldset>
+
+          <!-- step 4: initial assessment -->
+          <fieldset class="wiz-pane" data-step="3">
+            <legend class="sr-only">Initial assessment</legend>
+            <h3 data-en="Initial assessment">التقييم الأولي</h3>
+            <p class="wiz-sub" data-en="A preliminary map of what likely applies — every item still needs legal verification.">خريطة أولية لما يُحتمل انطباقه، وكل بند يحتاج تحققًا قانونيًا.</p>
+            <div class="assess" id="assess"></div>
+            <div class="qie" id="qie"></div>
+          </fieldset>
+
+          <!-- step 5: documents -->
+          <fieldset class="wiz-pane" data-step="4">
+            <legend class="sr-only">Documents</legend>
+            <h3 data-en="Documents to prepare">الوثائق المطلوبة</h3>
+            <p class="wiz-sub" data-en="Based on your answers, these are the first documents WAEI needs as evidence.">حسب إجاباتك، هاي أول الوثائق اللي بحتاجها وعي كأدلة.</p>
+            <ul class="checklist" id="docCheck"></ul>
+            <p class="wiz-note" data-en="You can upload them later from the Document &amp; Evidence Center.">بتقدر ترفعها لاحقًا من مركز الوثائق والأدلة.</p>
+          </fieldset>
+
+          <!-- step 6: review -->
+          <fieldset class="wiz-pane" data-step="5">
+            <legend class="sr-only">Review</legend>
+            <h3 data-en="Review &amp; create workspace">المراجعة وإنشاء مساحة العمل</h3>
+            <p class="wiz-sub" data-en="Check your details before WAEI prepares the workspace.">راجع بياناتك قبل ما يجهز وعي مساحة العمل.</p>
+            <dl class="summary" id="wizSummary"></dl>
+          </fieldset>
+
+          <div class="wiz-nav">
+            <button type="button" class="btn btn-ghost" id="wizBack"><svg class="ico-rev"><use href="#i-arrow"/></svg><span data-en="Back">السابق</span></button>
+            <button type="submit" class="btn btn-primary" id="wizNext"><span id="wizNextLbl">متابعة</span><svg class="ico-dir"><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+
+        <aside class="wiz-guide">
+          <div class="wg-orb"><div id="waaiWiz" class="waai-holder st-wave"></div></div>
+          <b data-en="WAAI">واعي</b>
+          <p id="wizSay" aria-live="polite"></p>
+          <div class="wg-prog"><span data-en="Progress">التقدم</span><b class="mono" id="wizPct">0%</b></div>
+          <div class="kpi-bar"><i id="wizBar" class="bg-ok" style="width:0"></i></div>
+        </aside>
+      </div>
+      <p class="dash-foot" style="padding-top:4px" data-en="WAEI · Jordanian Heritage × Artificial Intelligence · demo model">وعي · الهوية الأردنية × الذكاء الاصطناعي · نموذج تجريبي</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXECUTIVE DASHBOARD ============ -->
+<section class="section section--tint" id="dashboard">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">UI-C · Executive Intelligence Center</span>
+      <h2 class="section-title" data-en="Your organisation, <em>under the microscope</em>">مؤسستك <em>تحت المجهر</em></h2>
+      <p class="section-lead" data-en="A dashboard that is practical — yet makes you feel you’re working with an integrated intelligent system. Try the sun/moon button to switch the visual mode.">لوحة تحكم عملية جدًا، وبنفس الوقت تبيّن للمستخدم إنه بتعامل مع نظام ذكاء متكامل. جرّب زر الشمس والقمر لتغيير الوضع البصري.</p>
+    </div>
+    <div class="dash-wrap reveal">
+      <div class="dash" id="dash">
+        <div class="dash-top">
+          <svg class="logo-mark"><use href="#logo"/></svg><b data-en="WAEI">وعي</b><span class="dt-en" data-en="Executive Intelligence">الذكاء التنفيذي</span>
+          <div class="dt-actions">
+            <span class="dt-demo">DEMO</span>
+            <button class="dt-btn" aria-label="Notifications"><svg><use href="#i-bell"/></svg></button>
+            <button class="dt-btn" id="dashTheme" aria-label="Toggle dashboard mode"><svg><use href="#i-moon"/></svg></button>
+          </div>
+        </div>
+        <div class="dash-body">
+          <aside class="dash-side">
+            <div class="ds-group">Overview</div>
+            <a class="on"><svg><use href="#i-grid"/></svg>Executive Dashboard</a>
+            <a><svg><use href="#i-building"/></svg>Organization Profile</a>
+            <div class="ds-group">Intelligence</div>
+            <a><svg><use href="#i-scale"/></svg>Regulatory Intelligence</a>
+            <a><svg><use href="#i-check"/></svg>Compliance Center</a>
+            <a><svg><use href="#i-file"/></svg>Contract Intelligence</a>
+            <a><svg><use href="#i-lock"/></svg>Evidence Vault</a>
+            <a><svg><use href="#i-shield"/></svg>Privacy &amp; Cybersecurity</a>
+            <a><svg><use href="#i-graph"/></svg>Digital Twin</a>
+            <div class="ds-group">Assurance</div>
+            <a><svg><use href="#i-flask"/></svg>Simulation Lab</a>
+            <a><svg><use href="#i-user"/></svg>Human Review</a>
+            <a><svg><use href="#i-cpu"/></svg>AI Intelligence Center</a>
+          </aside>
+          <div class="dash-main">
+            <div class="dash-head">
+              <div><div class="dh-en">Executive Intelligence Center</div><h3 data-en="Overview of your organisation">نظرة عامة على مؤسستك</h3></div>
+              <div class="dh-meta"><span>SCOPE · 100 obligations</span><span>UPDATED · 2026-11-26 09:40</span></div>
+            </div>
+            <div class="kpis">
+              <div class="kpi"><div class="kpi-top">Verified Compliance<svg class="s-ok"><use href="#i-shield"/></svg></div><div class="kpi-v s-ok"><span data-count="76">0</span>%</div><div class="kpi-bar"><i class="bg-ok" style="--w:76%"></i></div><div class="kpi-d">76 / 100 verified</div></div>
+              <div class="kpi"><div class="kpi-top">Risk Score<svg style="color:var(--terracotta)"><use href="#i-alert"/></svg></div><div class="kpi-v" style="color:var(--terracotta)"><span data-count="64">0</span><small>/100</small></div><div class="kpi-bar"><i style="--w:64%;background:var(--terracotta)"></i></div><div class="kpi-d">L-CPR · weighted assessment</div></div>
+              <div class="kpi"><div class="kpi-top">Active Obligations<svg style="color:var(--shemagh)"><use href="#i-file"/></svg></div><div class="kpi-v" style="color:var(--shemagh)"><span data-count="48">0</span></div><div class="kpi-bar"><i style="--w:48%;background:var(--shemagh)"></i></div><div class="kpi-d">12 reassessment required</div></div>
+              <div class="kpi"><div class="kpi-top">Pending Reviews<svg style="color:var(--gold)"><use href="#i-user"/></svg></div><div class="kpi-v" style="color:var(--gold)"><span data-count="7">0</span></div><div class="kpi-bar"><i style="--w:28%;background:var(--gold)"></i></div><div class="kpi-d">Human-in-the-loop</div></div>
+            </div>
+            <div class="dash-row">
+              <div class="panel">
+                <div class="panel-h"><h4>Compliance Evolution</h4><div class="seg" id="evoSeg"><button data-k="m" class="on">Month</button><button data-k="q">Quarter</button><button data-k="y">Year</button></div></div>
+                <svg class="chart-line" id="evoChart" viewBox="0 0 560 220" preserveAspectRatio="none"></svg>
+              </div>
+              <div class="panel">
+                <div class="panel-h"><h4>Compliance Distribution</h4></div>
+                <div class="donut-wrap">
+                  <svg class="donut" viewBox="0 0 42 42" id="donut"></svg>
+                  <div class="legend" id="donutLegend"></div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-row">
+              <div class="panel">
+                <div class="panel-h"><h4>Regulatory Intelligence Feed</h4><span class="chip chip--mono">LIVE</span></div>
+                <div class="feed">
+                  <div class="feed-item"><div class="feed-ico" style="background:rgba(165,28,48,.1);color:var(--shemagh)"><svg><use href="#i-scale"/></svg></div><div><b>Regulatory amendment detected</b><span data-en="Impact analysis required">مطلوب تحليل الأثر</span></div><time>2h</time></div>
+                  <div class="feed-item"><div class="feed-ico" style="background:rgba(196,138,44,.12);color:var(--pending)"><svg><use href="#i-file"/></svg></div><div><b>Missing mandatory evidence</b><span data-en="Evidence review required">مطلوب مراجعة الأدلة</span></div><time>5h</time></div>
+                  <div class="feed-item"><div class="feed-ico" style="background:rgba(182,110,80,.14);color:var(--terracotta)"><svg><use href="#i-clock"/></svg></div><div><b>Upcoming obligation deadline</b><span data-en="15 days remaining">متبقي 15 يومًا</span></div><time>1d</time></div>
+                  <div class="feed-item"><div class="feed-ico" style="background:rgba(63,110,140,.12);color:var(--info)"><svg><use href="#i-user"/></svg></div><div><b>Human review pending</b><span data-en="Legal verification · 3 decisions">تحقق قانوني · 3 قرارات</span></div><time>1d</time></div>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-h"><h4>Compliance by Domain</h4></div>
+                <div class="domain" id="domains"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="dash-foot" data-en="Synthetic figures for design preview — not actual compliance results. Live dashboards state the assessment scope, last update and denominator of every percentage, and separate insufficient evidence from proven non-compliance.">بيانات افتراضية لعرض التصميم، وليست نتائج امتثال فعلية. اللوحة الفعلية توضح نطاق التقييم وتاريخ آخر تحديث ومقام كل نسبة، وتفصل بين عدم كفاية الأدلة وعدم الامتثال المثبت.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGULATORY ============ -->
+<section class="section" id="regulatory">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">UI-D · Regulatory &amp; Compliance Intelligence</span>
+      <h2 class="section-title" data-en="Every amendment, <em>traced to its impact</em>">كل تعديل تشريعي، <em>نتتبّع أثره</em></h2>
+      <p class="section-lead" data-en="An integrated centre to present legislation, analyse it and follow obligations — applying the right legal version on the right date.">مركز متكامل لعرض التشريعات وتحليلها ومتابعة الالتزامات، وتطبيق النسخة القانونية الصحيحة في التاريخ الصحيح.</p>
+    </div>
+    <div class="reg-grid">
+      <div class="centers reveal">
+        <div class="center"><div class="center-thumb"><img src="assets/photos/t-citadel.jpg" alt="Amman Citadel" loading="lazy"></div><div><h4>Regulatory Intelligence Center</h4><p data-en="Legislation, versions, effective dates, amendments, applicability conditions and exceptions.">التشريعات، الإصدارات، تواريخ السريان، التعديلات، شروط الانطباق والاستثناءات.</p></div></div>
+        <div class="center"><div class="center-thumb"><svg><use href="#i-shield"/></svg></div><div><h4>Compliance Intelligence Center</h4><p data-en="Obligations, evidence, gaps, compliance state and reviews.">الالتزامات، الأدلة، الفجوات، حالة الامتثال والمراجعات.</p></div></div>
+        <div class="center"><div class="center-thumb"><svg><use href="#i-clock"/></svg></div><div><h4>Regulatory Timeline</h4><p data-en="Compare legislative versions with publication, effective and amendment dates.">مقارنة الإصدارات التشريعية وتواريخ النشر والسريان والتعديلات.</p></div></div>
+      </div>
+      <div class="compare reveal reveal-d1">
+        <div class="compare-h"><h4 data-en="Visual legislation comparison">مقارنة التشريعات بصريًا</h4><span class="mono">Hypothetical regulatory amendment</span></div>
+        <div class="versions">
+          <div class="ver v1"><div class="vl">Previous Version</div><div class="vn">V1</div><div class="vt" data-en="Submit the report within">تقديم التقرير خلال</div><div class="vd"><del data-en="30 days">30 يومًا</del></div></div>
+          <div class="ver v2"><div class="vl">New Version</div><div class="vn">V2</div><div class="vt" data-en="Submit the report within">تقديم التقرير خلال</div><div class="vd"><mark data-en="15 days">15 يومًا</mark></div></div>
+        </div>
+        <div class="impact"><svg><use href="#i-alert"/></svg><span data-en="A hypothetical change to a legal deadline requires impact and applicability review.">تغيير افتراضي في الموعد القانوني يستلزم مراجعة الأثر والانطباق.</span></div>
+        <div class="impact-chain">
+          <span class="chip chip--mono">L-TRE</span><span class="arr">→</span><span class="chip" data-en="3 obligations">3 التزامات</span><span class="arr">→</span><span class="chip" data-en="2 policies">سياستان</span><span class="arr">→</span><span class="chip" data-en="1 contract">عقد واحد</span><span class="arr">→</span><span class="chip chip--mono">L-RIP</span>
+        </div>
+        <p class="note"><svg width="14" height="14"><use href="#i-alert"/></svg><span data-en="Synthetic example — not text from an actual Jordanian law.">مثال اصطناعي وليس نصًا من تشريع أردني فعلي.</span></p>
+      </div>
+    </div>
+
+    <div class="cases">
+      <div class="cases-h reveal">
+        <div><h3 data-en="The eight Jordanian compliance cases">حالات الامتثال الأردنية الثماني</h3><p data-en="Every case is preserved and approved. Legislation used in each case is verified against official sources and legally reviewed before becoming executable rules.">جميع الحالات محفوظة ومعتمدة. التشريعات المستخدمة بكل حالة تحتاج تحققًا من مصادرها الرسمية ومراجعة قانونية قبل تحويلها إلى قواعد قابلة للتنفيذ.</p></div>
+        <div class="phase-legend"><span><i class="dot" style="background:var(--shemagh)"></i><span data-en="Phase 1 · Demo &amp; Research Core">المرحلة 1 · النواة البحثية</span></span><span><i class="dot" style="background:var(--gold)"></i><span data-en="Phase 2 · Institutional">المرحلة 2 · التوسع المؤسسي</span></span><span><i class="dot" style="background:var(--olive)"></i><span data-en="Phase 3 · Extended">المرحلة 3 · الامتثال الموسّع</span></span></div>
+      </div>
+      <div class="case-grid" id="caseGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIGITAL TWIN ============ -->
+<section class="section section--tint" id="twin">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">UI-E · Interactive Compliance Digital Twin</span>
+      <h2 class="section-title" data-en="See your organisation <em>as a living network</em>">شوف مؤسستك <em>كشبكة حيّة</em></h2>
+      <p class="section-lead" data-en="Instead of compliance tables, see your organisation as an interactive network where every part links to legislation, evidence and risk. Three views: 2D Graph, 3D Organization and Timeline.">بدل جداول الالتزامات، شوف مؤسستك كشبكة تفاعلية، كل جزء فيها مرتبط بالتشريعات والأدلة والمخاطر. ثلاث طرق للعرض: الشبكة، المؤسسة ثلاثية الأبعاد، والخط الزمني.</p>
+    </div>
+    <div class="twin reveal">
+      <div class="twin-top">
+        <div><h3>WAEI Organization Digital Twin</h3><div class="mono">Interactive Intelligence Map</div></div>
+        <div class="twin-tabs" role="tablist">
+          <button class="on" data-view="graph">2D Graph</button><button data-view="iso">3D Organization</button><button data-view="time">Timeline</button>
+        </div>
+      </div>
+      <div class="twin-body">
+        <div class="twin-stage">
+          <div class="twin-view on" data-v="graph"><svg class="twin-svg" id="twinGraph" viewBox="0 0 560 500"></svg></div>
+          <div class="twin-view" data-v="iso"><svg class="iso-svg" id="isoOrg" viewBox="0 0 640 470"></svg></div>
+          <div class="twin-view timeline-view" data-v="time"><div class="tl" id="timeline"></div><div class="tl-scrub"><span>2024</span><input type="range" id="tlRange" min="0" max="100" value="100" aria-label="Timeline"><span id="tlNow">2026 Q4</span></div></div>
+        </div>
+        <aside class="twin-side" id="twinSide">
+          <div class="lbl">Selected Node</div>
+          <h4 id="tsTitle">Organization</h4>
+          <p class="ar" id="tsDesc"></p>
+          <div class="twin-metrics" id="tsMetrics"></div>
+          <div class="twin-chips" id="tsChips"></div>
+          <button class="btn btn-light btn-sm twin-sim-btn" id="twinPropagate"><svg><use href="#i-play"/></svg><span data-en="Simulate amendment impact">حاكِ أثر تعديل تشريعي</span></button>
+        </aside>
+      </div>
+    </div>
+    <p class="note reveal"><svg width="14" height="14"><use href="#i-alert"/></svg><span data-en="A simplified model — the final platform supports zooming, filtering, change propagation and exploring relationships and evidence. 3D rendering is optional with an accessible 2D fallback.">نموذج تفاعلي مبسّط؛ النسخة النهائية تدعم التكبير والتصفية وانتشار أثر التعديلات واستكشاف العلاقات والأدلة. العرض ثلاثي الأبعاد اختياري مع بديل ثنائي الأبعاد متاح للجميع.</span></p>
+  </div>
+</section>
+
+<!-- ============ MULTI-AGENT ============ -->
+<section class="section" id="agents">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">UI-G · Multi-Agent Intelligence Center</span>
+      <h2 class="section-title" data-en="21 specialised agents. <em>One verified decision.</em>">21 وكيلًا متخصصًا، <em>وقرار واحد متحقَّق منه</em></h2>
+      <p class="section-lead" data-en="Watch how the agents collaborate in an intelligent operations room. Conflicts are resolved by sources, evidence and legal rules — not by how many agents agree.">شوف كيف الوكلاء بيتعاونوا مع بعض داخل غرفة عمليات ذكية. التعارضات تُحل بالمصادر والأدلة والقواعد القانونية، وليس بعدد الوكلاء الموافقين.</p>
+    </div>
+    <div class="agents">
+      <div class="net-card reveal">
+        <div class="nc-h"><b>WAEI Intelligence Network</b><span>21 specialised AI agents</span></div>
+        <svg class="net-svg" id="agentNet" viewBox="0 0 520 520"></svg>
+        <div class="net-info" id="agentInfo"><span class="mono">Selected Intelligence Agent</span><b>Orchestrator Agent</b><span data-en="Manages the workflow">إدارة مسار العمل</span></div>
+        <div class="net-controls">
+          <select id="flowScn" class="net-select" aria-label="Scenario"></select>
+          <button class="btn btn-light btn-sm" id="runFlow"><svg><use href="#i-play"/></svg><span data-en="Run scenario">شغّل السيناريو</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAAI ============ -->
+<section class="section section--tint" id="waai">
+  <div class="container waai-sec">
+    <div class="waai-stage reveal">
+      <div class="waai-orb">
+        <svg class="sparkle" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>
+        <div id="waaiBig" class="waai-holder st-wave"></div>
+      </div>
+      <div class="waai-name" data-en="WAAI">واعي</div>
+      <div class="waai-bubble" id="waaiBubble" aria-live="polite">يا هلا! أنا واعي، رح أساعدك تفهم امتثال مؤسستك.</div>
+      <div class="waai-states" id="waaiStates"></div>
+    </div>
+    <div>
+      <div class="section-head reveal">
+        <span class="kicker">The WAEI Guide</span>
+        <h2 class="section-title" data-en="Meet <em>WAAI</em> — your guide on the compliance journey">تعرّف على <em>واعي</em>، رفيقك في رحلة الامتثال</h2>
+        <p class="section-lead" data-en="A Jordanian pixel-art character in a red-and-white shemagh and agal. WAAI is the face of the approved AI assistant — not an extra agent, and never an independent source of legal decisions.">شخصية أردنية بفن البكسل لابسة شماغ أحمر وأبيض وعقال. واعي هو واجهة المساعد الذكي المعتمد، وليس وكيلًا إضافيًا أو مصدرًا مستقلًا للقرارات القانونية.</p>
+      </div>
+      <div class="waai-map reveal">
+        <table>
+          <thead><tr><th data-en="System state">حالة النظام</th><th data-en="WAAI motion">حركة واعي</th></tr></thead>
+          <tbody id="waaiMap"></tbody>
+        </table>
+      </div>
+      <div class="waai-rules reveal">
+        <div class="rule"><svg><use href="#i-check"/></svg><span data-en="WAAI never celebrates a failed analysis.">ما رح نخلي الشخصية تحتفل بنجاح تحليل فشل.</span></div>
+        <div class="rule"><svg><use href="#i-check"/></svg><span data-en="The shield is never shown as proof of security before verification.">ولا تظهر درع الحماية كدليل على الأمان قبل التحقق.</span></div>
+        <div class="rule"><svg><use href="#i-check"/></svg><span data-en="Can be hidden any time from user settings.">يمكن إخفاؤه من إعدادات المستخدم في أي وقت.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIMULATION ============ -->
+<section class="section" id="simulation">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">UI-H / UI-I · Regulatory Impact Simulator</span>
+      <h2 class="section-title" data-en="Try the scenario <em>before</em> applying it">جرّب السيناريو <em>قبل</em> ما تطبقه</h2>
+      <p class="section-lead" data-en="What happens if a compliance deadline changes, a new activity is added, or missing evidence is completed? The Simulation Lab answers — fully isolated from real organisational state.">شو بصير لو تغيّر موعد التزام، أو أضافت المؤسسة نشاطًا جديدًا، أو استكملت الأدلة الناقصة؟ مختبر المحاكاة بجاوبك، معزولًا تمامًا عن الحالة الفعلية للمؤسسة.</p>
+    </div>
+    <div class="sim">
+      <div class="sim-card reveal">
+        <div class="sim-scene"><canvas class="px-canvas" data-scene="wadirum"></canvas><span class="tag">PIXEL ART · WADI RUM</span><span class="sim-flag">SIMULATION · ISOLATED</span></div>
+        <div class="sim-head"><h3>What-If Simulation Lab</h3><p>Regulatory Impact &amp; Risk Intelligence</p></div>
+        <div class="sliders">
+          <div class="slider"><div class="slider-h"><label for="s1" data-en="Days remaining to deadline">الأيام المتبقية للموعد</label><output id="o1"></output></div><input type="range" id="s1" min="0" max="60" value="15"></div>
+          <div class="slider"><div class="slider-h"><label for="s2" data-en="Hypothetical evidence sufficiency">كفاية الأدلة الافتراضية</label><output id="o2"></output></div><input type="range" id="s2" min="0" max="100" value="60"></div>
+          <div class="slider"><div class="slider-h"><label for="s3" data-en="Legal impact">الأثر القانوني</label><output id="o3"></output></div><input type="range" id="s3" min="0" max="100" value="85"></div>
+          <div class="slider"><div class="slider-h"><label for="s4" data-en="Compliance gap">فجوة الامتثال</label><output id="o4"></output></div><input type="range" id="s4" min="0" max="100" value="65"></div>
+        </div>
+      </div>
+      <div class="sim-out">
+        <div class="gauge-card reveal reveal-d1">
+          <svg class="gauge" viewBox="0 0 300 190" id="gauge">
+            <path d="M30 150 A120 120 0 0 1 74 57" stroke="#3E7B57" stroke-width="22" fill="none"/>
+            <path d="M78 54 A120 120 0 0 1 170 32" stroke="#C48A2C" stroke-width="22" fill="none"/>
+            <path d="M174 32 A120 120 0 0 1 236 66" stroke="#B66E50" stroke-width="22" fill="none"/>
+            <path d="M239 69 A120 120 0 0 1 270 150" stroke="#A51C30" stroke-width="22" fill="none"/>
+            <g class="needle" id="needle"><line x1="150" y1="150" x2="150" y2="52" stroke="#30251F" stroke-width="5" stroke-linecap="round"/></g>
+            <circle cx="150" cy="150" r="9" fill="#30251F"/>
+            <text class="val" x="150" y="130" text-anchor="middle" id="gVal">0</text>
+            <text class="lab" x="150" y="182" text-anchor="middle">Simulated Risk Score</text>
+          </svg>
+          <div class="risk-level" id="gLevel">—</div>
+        </div>
+        <div class="sim-stats reveal">
+          <div class="sim-stat"><span>Evidence Deficiency</span><b id="m1">—</b></div>
+          <div class="sim-stat"><span>Deadline Urgency</span><b id="m2">—</b></div>
+          <div class="sim-stat"><span>Confidence</span><b id="m3">—</b></div>
+        </div>
+        <div class="compare-bars reveal">
+          <h4><span data-en="Baseline vs Scenario">الأساس مقابل السيناريو</span><span class="mono" style="font-size:11px;color:var(--muted)">L-CPR · L-ARP</span></h4>
+          <div class="cb"><span>Baseline</span><div class="track"><i id="cbBase" style="--w:52%"></i></div><b id="cbBaseV">52.0</b></div>
+          <div class="cb scn"><span>Scenario</span><div class="track"><i id="cbScn"></i></div><b id="cbScnV">—</b></div>
+        </div>
+        <div class="sim-actions reveal">
+          <button class="btn btn-ghost" id="simReset"><svg><use href="#i-reset"/></svg><span data-en="Reset simulation">إعادة المحاكاة</span></button>
+          <button class="btn btn-primary" id="simPlan"><span data-en="Generate remediation plan">أنشئ خطة المعالجة</span></button>
+        </div>
+        <p class="note"><svg width="14" height="14"><use href="#i-alert"/></svg><span data-en="A UI simulation of the approved L-CPR equation with hypothetical inputs — it changes no organisational state and proves no compliance.">محاكاة واجهة للمعادلة الرياضية المعتمدة L-CPR باستخدام مدخلات افتراضية؛ لا تغيّر حالة أي مؤسسة ولا تثبت الامتثال.</span></p>
+      </div>
+    </div>
+    <div class="sim-types reveal">
+      <div class="sim-types-h"><h3 data-en="Nine approved simulation types">أنواع المحاكاة التسعة المعتمدة</h3><span class="chip chip--mono">Baseline ↔ Scenario</span></div>
+      <div class="sim-types-grid" id="simTypes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOCUMENTS & RISK ============ -->
+<section class="section section--tint" id="documents">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">UI-F · Contracts, Documents &amp; Evidence</span>
+      <h2 class="section-title" data-en="Read the original — <em>with the analysis beside it</em>">اقرأ الوثيقة الأصلية، <em>والتحليل بجانبها</em></h2>
+      <p class="section-lead" data-en="The Smart Document Viewer highlights legal clauses, links them to evidence and sources, and shows confidence and uncertainty clearly.">عارض الوثائق الذكي بلوّن البنود القانونية، ويربطها بالأدلة والمصادر، ويوضّح درجة الثقة وحالات عدم اليقين.</p>
+    </div>
+    <div class="docs">
+      <div class="viewer reveal">
+        <div class="viewer-h"><b><svg width="18" height="18"><use href="#i-file"/></svg>Smart Document Viewer</b><span class="mono">Sample_Contract.pdf — Synthetic document</span></div>
+        <div class="viewer-split">
+          <div class="doc-page">
+            <h4 data-en="Data Processing Agreement">اتفاقية معالجة البيانات</h4>
+            <div id="clauses"></div>
+          </div>
+          <div class="analysis" id="analysis">
+            <div class="an-h">AI Analysis Preview</div>
+            <div class="an-s" id="anS"></div>
+            <div class="an-d" id="anD"></div>
+            <div class="an-src mono" id="anSrc"></div>
+            <div class="conf"><div class="ch"><span>Confidence interval</span><b id="anC"></b></div><div class="conf-band"><span class="rng" id="anR"></span><span class="pt" id="anP"></span></div></div>
+            <div class="an-checks">
+              <div class="an-check"><span>Legal source verification required</span><svg><use href="#i-scale"/></svg></div>
+              <div class="an-check"><span>Human review required</span><svg><use href="#i-user"/></svg></div>
+            </div>
+          </div>
+        </div>
+        <p class="note"><svg width="14" height="14"><use href="#i-alert"/></svg><span data-en="Interface preview — not a real contract analysis.">معاينة للواجهة وليست نتيجة تحليل حقيقي لعقد.</span></p>
+      </div>
+      <div class="risk-card reveal reveal-d1">
+        <h3>Risk Intelligence Preview</h3><div class="rc-sub">Current Assessment · L-CPR · L-ARP · L-RIP</div>
+        <div class="risk-score">
+          <svg class="risk-ring" viewBox="0 0 42 42"><circle cx="21" cy="21" r="16" stroke="var(--line)"/><circle cx="21" cy="21" r="16" stroke="#B66E50" stroke-dasharray="64.3 100.5" stroke-linecap="round" id="riskRing"/></svg>
+          <div><div class="rs-v">64<small style="font-size:14px;color:var(--muted)">/100</small></div><div class="rs-l" data-en="Elevated risk — worth following up">ارتفاع خطر يستحق المتابعة</div></div>
+        </div>
+        <div class="factors">
+          <div class="factor"><div class="fh"><span>Evidence deficiency</span><b>40%</b></div><div class="track"><i style="--w:40%;background:var(--pending)"></i></div></div>
+          <div class="factor"><div class="fh"><span>Upcoming deadline</span><b>75%</b></div><div class="track"><i style="--w:75%;background:var(--terracotta)"></i></div></div>
+          <div class="factor"><div class="fh"><span>Regulatory impact</span><b>85%</b></div><div class="track"><i style="--w:85%;background:var(--shemagh)"></i></div></div>
+        </div>
+        <div class="remed">
+          <div class="remed-item"><span class="ri-n">01</span><span data-en="Complete the data-retention evidence">استكمال أدلة مدة الاحتفاظ بالبيانات</span><span class="status s-pending"><i class="dot bg-pending"></i>Pending</span></div>
+          <div class="remed-item"><span class="ri-n">02</span><span data-en="Amend the third-party sharing clause">تعديل بند المشاركة مع طرف ثالث</span><span class="status s-info"><i class="dot bg-info"></i>In review</span></div>
+          <div class="remed-item"><span class="ri-n">03</span><span data-en="Update the incident-reporting policy">تحديث سياسة الإبلاغ عن الحوادث</span><span class="status s-ok"><i class="dot bg-ok"></i>Verified</span></div>
+        </div>
+        <p class="note"><svg width="14" height="14"><use href="#i-alert"/></svg><span data-en="Hypothetical scores for design — not trained-model predictions.">درجات افتراضية لعرض التصميم وليست مخرجات نموذج تنبؤ مدرّب.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOCUMENT & EVIDENCE CENTER ============ -->
+<section class="section" id="evidence">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">WAEI — Intelligent Document &amp; Evidence Center</span>
+      <h2 class="section-title" data-en="Not just an upload button — <em>an evidence intelligence centre</em>">مش مجرد زر رفع ملفات، <em>مركز ذكي للوثائق والأدلة</em></h2>
+      <p class="section-lead" data-en="Add a demo file or drop your own, run the analysis and switch between day and night. Files stay in your browser — nothing is uploaded to any server.">جرّب إضافة ملف تجريبي أو اسحب ملفاتك، وشغّل التحليل، وبدّل بين الوضع الليلي والنهاري. الملفات تبقى داخل متصفحك ولا تُرفع لأي خادم.</p>
+    </div>
+
+    <div class="dash ev reveal" id="ev">
+      <div class="dash-top">
+        <svg class="logo-mark"><use href="#logo"/></svg><b data-en="WAEI">وعي</b><span class="dt-en" data-en="Regulatory Intelligence Platform">منصة الذكاء التنظيمي</span>
+        <div class="dt-actions"><span class="dt-demo">DEMO</span><button class="dt-btn" id="evTheme" aria-label="Toggle day / night"><svg><use href="#i-moon"/></svg></button></div>
+      </div>
+      <div class="stripe-band" aria-hidden="true"></div>
+      <div class="dash-body">
+        <aside class="dash-side">
+          <div class="ds-group">Overview</div>
+          <a><svg><use href="#i-grid"/></svg>Executive Dashboard</a>
+          <a><svg><use href="#i-scale"/></svg>Regulatory Intelligence</a>
+          <a><svg><use href="#i-check"/></svg>Compliance Center</a>
+          <a><svg><use href="#i-file"/></svg>Contracts</a>
+          <a class="on"><svg><use href="#i-lock"/></svg>Documents &amp; Evidence</a>
+          <a><svg><use href="#i-shield"/></svg>Privacy &amp; Security</a>
+          <a><svg><use href="#i-graph"/></svg>Digital Twin</a>
+          <a><svg><use href="#i-user"/></svg>Human Review</a>
+          <div class="ds-group">Workspace</div>
+          <a><svg><use href="#i-building"/></svg>WAEI Enterprise</a>
+          <a><svg><use href="#i-flask"/></svg>Demo Workspace</a>
+        </aside>
+        <div class="dash-main">
+          <div class="ev-banner">
+            <canvas class="px-canvas" data-scene="ajloun"></canvas>
+            <div class="ev-banner-txt">
+              <span class="mono">INTELLIGENT EVIDENCE VAULT</span>
+              <h3 data-en="Your documents, safe in the castle">وثائقك آمنة في القلعة</h3>
+              <p data-en="An integrated centre to verify, protect and link evidence — from upload to approved evidence.">مركز متكامل للتحقق من الوثائق وحمايتها وربطها بالأدلة، من الرفع حتى الدليل المعتمد.</p>
+            </div>
+            <span class="ev-banner-tag mono">PIXEL ART · AJLOUN CASTLE</span>
+          </div>
+
+          <div class="kpis ev-kpis">
+            <div class="kpi"><div class="kpi-top"><span data-en="Documents added">الوثائق المضافة</span><svg style="color:var(--gold)"><use href="#i-layers"/></svg></div><div class="kpi-v" id="evTotal">0</div></div>
+            <div class="kpi"><div class="kpi-top"><span data-en="Verified evidence">الأدلة المتحقق منها</span><svg class="s-ok"><use href="#i-shield"/></svg></div><div class="kpi-v s-ok" id="evOk">0</div></div>
+            <div class="kpi"><div class="kpi-top"><span data-en="Awaiting review">بانتظار المراجعة</span><svg class="s-pending"><use href="#i-clock"/></svg></div><div class="kpi-v s-pending" id="evPend">0</div></div>
+            <div class="kpi"><div class="kpi-top"><span data-en="Documents required">وثائق مطلوبة</span><svg class="s-bad"><use href="#i-alert"/></svg></div><div class="kpi-v s-bad" id="evReq">0</div></div>
+          </div>
+
+          <div class="ev-row">
+            <div class="panel ev-upload">
+              <div class="panel-h"><h4 data-en="Add a new document">إضافة وثيقة جديدة</h4><span class="chip chip--mono">L-SDI · SHA-256</span></div>
+              <p class="ev-hint" data-en="Choose the category so WAEI can link the document to the right obligations.">اختر التصنيف حتى يربط وعي الوثيقة بالالتزامات الصحيحة.</p>
+              <select id="evCat" class="ev-select" aria-label="Category"></select>
+              <label class="dropzone" id="drop" tabindex="0">
+                <input type="file" id="evFile" multiple accept=".pdf,.docx,.xlsx,.txt,.png,.jpg,.jpeg" hidden>
+                <span class="dz-ico"><svg viewBox="0 0 48 48" width="46" height="46"><rect x="9" y="5" width="26" height="34" rx="3" fill="#F8F3E9" stroke="#D5B48D" stroke-width="1.6"/><path d="M15 15h14M15 21h14M15 27h9" stroke="#B66E50" stroke-width="2" stroke-linecap="round"/><circle cx="35" cy="35" r="9" fill="#741C2B"/><path d="M35 39.5v-9M31 34l4-4 4 4" stroke="#F8F3E9" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+                <b data-en="Drag &amp; drop your organisation’s files here">اسحب ملفات المؤسسة وأفلتها هنا</b>
+                <span class="mono">PDF · DOCX · XLSX · TXT · PNG · JPG — max 25 MB</span>
+                <span class="btn btn-primary btn-sm dz-btn" data-en="Choose files">اختر الملفات</span>
+              </label>
+              <div class="ev-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="evDemo"><svg><use href="#i-file"/></svg><span data-en="Add demo file">أضف ملفًا تجريبيًا</span></button>
+                <span class="ev-local"><svg width="14" height="14"><use href="#i-lock"/></svg><span data-en="Processed locally in your browser">يُعالج محليًا داخل متصفحك</span></span>
+              </div>
+            </div>
+            <div class="panel ev-waai">
+              <div id="waaiEv" class="waai-holder st-idle"></div>
+              <div><b data-en="WAAI">واعي</b><p id="evSay" aria-live="polite"></p></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-h"><h4 data-en="Document Library">مكتبة الوثائق</h4><input type="search" id="evSearch" class="ev-search" placeholder="ابحث عن وثيقة…" data-ph-en="Search documents…" aria-label="Search"></div>
+            <ul class="lib" id="lib"></ul>
+          </div>
+        </div>
+      </div>
+      <p class="dash-foot" data-en="Design preview — synthetic data. Statuses are illustrative, not real legal analysis.">معاينة تصميمية — بيانات افتراضية. الحالات توضيحية وليست تحليلًا قانونيًا حقيقيًا.</p>
+    </div>
+
+    <!-- scanner + identity -->
+    <div class="ev-pair">
+      <div class="scanner reveal" id="scanner">
+        <div class="sc-h"><b>WAEI AI Scanner</b><span class="mono" id="scState">IDLE</span></div>
+        <div class="sc-stage">
+          <svg viewBox="0 0 320 260" class="sc-svg" aria-hidden="true">
+            <circle cx="160" cy="130" r="112" fill="none" stroke="#D5B48D" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 12" class="sc-orbit"/>
+            <circle cx="160" cy="130" r="86" fill="none" stroke="#D5B48D" stroke-opacity=".18"/>
+            <g class="sc-dots"><circle cx="48" cy="130" r="4" fill="#B39359"/><circle cx="272" cy="130" r="3" fill="#B39359" opacity=".6"/><circle cx="160" cy="18" r="3" fill="#B39359" opacity=".6"/></g>
+            <g stroke="#D5B48D" stroke-width="3" fill="none"><path d="M96 46v-14h16M224 46v-14h-16M96 214v14h16M224 214v14h-16"/></g>
+            <g class="sc-doc"><path d="M110 44h80l20 20v152h-100z" fill="#F8F3E9" stroke="#B39359" stroke-width="2"/><path d="M190 44v20h20" fill="#E7D7C3"/>
+              <text x="160" y="92" text-anchor="middle" style="font:800 17px Manrope;fill:#741C2B">DOCUMENT</text>
+              <g fill="#D5B48D"><rect x="126" y="108" width="68" height="5" rx="2"/><rect x="126" y="122" width="58" height="5" rx="2"/><rect x="126" y="136" width="68" height="5" rx="2"/><rect x="126" y="150" width="46" height="5" rx="2"/><rect x="126" y="164" width="62" height="5" rx="2"/><rect x="126" y="178" width="40" height="5" rx="2"/></g>
+            </g>
+            <rect class="sc-beam" x="100" y="50" width="120" height="3" fill="#A51C30"/>
+          </svg>
+          <div class="sc-file mono" id="scFile">Privacy_Policy.pdf</div>
+        </div>
+        <div class="sc-prog"><span data-en="Document analysis">تحليل الوثيقة</span><b class="mono" id="scPct">0%</b></div>
+        <div class="kpi-bar sc-bar"><i id="scBar" style="width:0;background:var(--sand)"></i></div>
+        <ol class="sc-steps" id="scSteps"></ol>
+        <button class="btn btn-primary btn-sm" id="scRun"><svg><use href="#i-play"/></svg><span data-en="Start scan simulation">بدء محاكاة الفحص</span></button>
+        <p class="sc-note" data-en="Demo animation — not a real security scan.">عرض توضيحي؛ ليس فحصًا أمنيًا حقيقيًا.</p>
+      </div>
+
+      <div class="id-card reveal reveal-d1">
+        <h3 data-en="The page’s visual identity">الهوية البصرية للصفحة</h3>
+        <div class="id-gallery">
+          <img src="assets/photos/t-ajloun.jpg" alt="Ajloun Castle" class="id-photo" loading="lazy">
+          <div class="id-px"><canvas class="px-canvas" data-scene="ajloun" data-night="1"></canvas></div>
+          <div class="id-px"><canvas class="px-canvas" data-scene="ajloun" data-night="0"></canvas></div>
+        </div>
+        <p data-en="We chose Ajloun Castle for this page because it symbolises protection and fortification — matching a centre for evidence, security and privacy.">اخترنا قلعة عجلون لهذه الصفحة لأنها ترمز للحماية والحصانة، وتتناسب مع ارتباط مركز الأدلة بالأمن والخصوصية.</p>
+        <div class="id-pal">
+          <span><i style="background:#A51C30"></i>Shemagh Red<code>#A51C30</code></span>
+          <span><i style="background:#741C2B"></i>Crimson<code>#741C2B</code></span>
+          <span><i style="background:#F8F3E9"></i>Ivory<code>#F8F3E9</code></span>
+          <span><i style="background:#D5B48D"></i>Petra Sand<code>#D5B48D</code></span>
+          <span><i style="background:#30251F"></i>Dark Earth<code>#30251F</code></span>
+          <span><i style="background:#B39359"></i>Gold<code>#B39359</code></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev-feats-h reveal"><h3 data-en="What makes the upload page special?">شو بيميّز صفحة رفع الملفات؟</h3></div>
+    <div class="ev-feats" id="evFeats"></div>
+  </div>
+</section>
+
+<!-- ============ JORDANIAN IDENTITY ============ -->
+<section class="section" id="identity">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Premium Cinematic Pixel Art × Real Photography</span>
+      <h2 class="section-title" data-en="Six Jordanian landmarks, <em>six intelligence centres</em>">ستة معالم أردنية، <em>ستة مراكز ذكاء</em></h2>
+      <p class="section-lead" data-en="Every landmark lights a centre of the platform — with moving sand, cinematic light and clouds. Switch between pixel art and real photography.">كل معلم بيضوي مركزًا من مراكز المنصة، مع حركة الرمال والإضاءة السينمائية والغيوم. بدّل بين البكسل آرت والصورة الحقيقية.</p>
+    </div>
+    <div class="land">
+      <div class="land-view reveal" id="landView">
+        <canvas class="px-canvas" id="landCanvas" data-scene="petra"></canvas>
+        <img class="photo" id="landPhoto" src="assets/photos/petra.jpg" alt="">
+        <div class="land-cap">
+          <div><div class="mono" id="landCode">01 · PETRA</div><h3 id="landTitle">البتراء — Petra</h3><p id="landDesc"></p></div>
+          <div class="view-toggle" role="group" aria-label="View"><button class="on" data-mode="pixel">Pixel Art</button><button data-mode="photo">Photo</button></div>
+        </div>
+      </div>
+      <div class="land-list" id="landList"></div>
+    </div>
+    <div class="modes">
+      <div class="mode reveal"><div class="swatches"><i style="background:#F8F3E9"></i><i style="background:#D5B48D"></i><i style="background:#A51C30"></i></div><h4>Heritage Light Mode</h4><p data-en="Ivory, sand and shemagh red.">عاجي ورملي وأحمر الشماغ.</p><button class="chip" data-set-theme="light" data-en="Activate">تفعيل</button></div>
+      <div class="mode reveal reveal-d1"><div class="swatches"><i style="background:#30251F"></i><i style="background:#741C2B"></i><i style="background:#B39359"></i></div><h4>Desert Night Mode</h4><p data-en="Dark earth, crimson and gold — Petra by night.">بني داكن وخمري وذهبي، البتراء ليلًا.</p><button class="chip" data-set-theme="dark" data-en="Activate">تفعيل</button></div>
+      <div class="mode reveal reveal-d2"><div class="swatches"><i style="background:#B66E50"></i><i style="background:#817052"></i><i style="background:#E7D7C3"></i></div><h4>Shemagh Pattern System</h4><p data-en="Geometric shemagh patterns in borders and details — considered, never crowded.">نقوش الشماغ في الحدود والخلفيات والتفاصيل الهندسية بشكل مدروس، بدون مبالغة.</p><span class="chip chip--mono">UI-CR-006</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CINEMATIC DEMO TEASER ============ -->
+<section class="section section--tint" id="cinematic">
+  <div class="container">
+    <div class="cine-teaser reveal">
+      <div class="ct-scene"><canvas class="px-canvas" id="ctCanvas" data-scene="petra"></canvas></div>
+      <div class="ct-body">
+        <span class="mono">WAEI CINEMATIC EXPERIENCE</span>
+        <h2>From Legislation to Intelligence</h2>
+        <div class="ct-ar" data-en="A story told in ten scenes">من التشريع إلى الذكاء</div>
+        <ol class="ct-steps" id="ctSteps"></ol>
+        <button class="btn btn-primary" data-demo><svg><use href="#i-play"/></svg><span data-en="Launch Cinematic Demo Mode">شغّل وضع العرض السينمائي</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE & DESIGN SYSTEM ============ -->
+<section class="section" id="architecture">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker" data-en="Information Architecture">هيكلة المنصة</span>
+      <h2 class="section-title" data-en="One platform, <em>three clear levels</em>">منصة واحدة، <em>بثلاثة مستويات واضحة</em></h2>
+      <p class="section-lead" data-en="A public website, an enterprise platform and a research &amp; demo space — with role-aware navigation.">موقع عام، ومنصة للمؤسسات، ومساحة للبحث والعرض، مع تنقّل حسب صلاحيات المستخدم.</p>
+    </div>
+    <div class="ia reveal">
+      <div class="ia-root">WAEI Platform</div>
+      <div class="ia-branch"></div>
+      <div class="ia-cols">
+        <div class="ia-col"><h4><svg><use href="#i-globe"/></svg>Public Website</h4><ul><li>Landing Page</li><li>About WAEI</li><li>Platform Features</li><li>Jordanian Identity</li><li>Login &amp; Registration</li><li>Platform Introduction</li></ul></div>
+        <div class="ia-col"><h4><svg><use href="#i-building"/></svg>Enterprise Platform</h4><ul><li>Executive Dashboard</li><li>Regulatory Intelligence</li><li>Compliance Center</li><li>Contract Intelligence</li><li>Privacy &amp; Security</li><li>Digital Twin</li></ul></div>
+        <div class="ia-col"><h4><svg><use href="#i-flask"/></svg>Research &amp; Demo</h4><ul><li>Scientific Validation</li><li>Algorithm Explorer</li><li>Research Benchmarks</li><li>Simulation Lab</li><li>Cinematic Demo</li><li>Model Evaluation</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="container" id="cta">
+  <div class="cta reveal">
+    <div>
+      <h2 data-en="Today’s awareness, tomorrow’s safety.">وعي اليوم، أمان الغد.</h2>
+      <p data-en="WAEI — Adaptive, Evidence-Driven Regulatory Compliance Platform. Start with a guided tour, or watch the full cinematic story.">وعي — منصة الامتثال التنظيمي التكيفية المبنية على الأدلة. ابدأ بجولة تعريفية مع واعي، أو شاهد القصة السينمائية كاملة.</p>
+    </div>
+    <div class="btns">
+      <button class="btn btn-light" id="startTour"><span data-en="Start guided tour">ابدأ الجولة التعريفية</span></button>
+      <button class="btn btn-line-light" data-demo><svg><use href="#i-play"/></svg><span data-en="Cinematic Demo">العرض السينمائي</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="container" id="pageNext"></div>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="shemagh-line" style="margin-bottom:48px"></div>
+    <div class="foot-grid">
+      <div>
+        <a href="#home" class="logo"><svg class="logo-mark"><use href="#logo"/></svg><span class="logo-text"><span class="logo-ar">وعي</span><span class="logo-en">WAEI</span></span></a>
+        <div class="foot-slogan" data-en="Today’s awareness, tomorrow’s safety.">وعي اليوم، أمان الغد.</div>
+        <div class="foot-tag">Adaptive Evidence-Driven Regulatory Compliance Platform</div>
+      </div>
+      <div><h5>Platform</h5><ul><li><a href="#platform" data-en="Intelligence centres">مراكز الذكاء</a></li><li><a href="#dashboard" data-en="Executive dashboard">لوحة التحكم</a></li><li><a href="#twin" data-en="Digital twin">التوأم الرقمي</a></li><li><a href="#simulation" data-en="Simulation lab">مختبر المحاكاة</a></li></ul></div>
+      <div><h5>Intelligence</h5><ul><li><a href="#agents" data-en="21 AI agents">الوكلاء الـ21</a></li><li><a href="#agents" data-en="12 algorithms">الخوارزميات الـ12</a></li><li><a href="#documents" data-en="Document viewer">عارض الوثائق</a></li><li><a href="#waai" data-en="WAAI guide">شخصية واعي</a></li></ul></div>
+      <div><h5>Identity</h5><ul><li><a href="#identity" data-en="Jordanian landmarks">معالم الأردن</a></li><li><a href="#architecture" data-en="Design system">نظام التصميم</a></li><li><a href="#cinematic" data-en="Cinematic demo">العرض السينمائي</a></li><li><a href="#regulatory" data-en="Jordanian cases">الحالات الأردنية</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span data-en="© 2026 WAEI">© 2026 وعي</span><span class="mono">UI/UX Engineering V1.0 · Jordanian Heritage × Artificial Intelligence</span></div>
+  </div>
+</footer>
+
+<!-- floating WAAI -->
+<div class="waai-fab">
+  <button class="fab-btn" id="fabBtn" aria-label="WAAI assistant"><div id="waaiFab" class="waai-holder st-idle"></div></button>
+  <div class="fab-pop" id="fabPop" role="dialog" aria-label="WAAI">
+    <div class="fp-h"><b data-en="WAAI">واعي</b><button class="icon-btn" style="width:30px;height:30px" id="fabClose" aria-label="Close"><svg width="14" height="14"><use href="#i-x"/></svg></button></div>
+    <p id="fabText"></p>
+    <div class="fp-progress"><i id="fabProg"></i></div>
+    <div class="fp-actions"><button class="btn btn-primary btn-sm" id="fabNext" style="flex:1"></button><button class="btn btn-ghost btn-sm" id="fabSkip"></button></div>
+  </div>
+</div>
+
+<!-- cinematic overlay -->
+<div class="cine" id="cine" role="dialog" aria-modal="true" aria-label="WAEI Cinematic Experience">
+  <div class="cine-bg"><canvas class="px-canvas" id="cineCanvas" data-scene="petra"></canvas></div>
+  <div class="cine-top">
+    <span class="mono">WAEI CINEMATIC EXPERIENCE</span>
+    <div style="display:flex;gap:12px;align-items:center"><span class="counter" id="cineCount">1/10</span><button class="icon-btn" id="cineClose" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  </div>
+  <div class="cine-stage" id="cineStage"></div>
+  <div class="cine-guide"><div class="cg-b" id="cineSay"></div><div id="waaiCine" class="waai-holder st-talk"></div></div>
+  <div class="cine-bottom">
+    <div class="cine-dots" id="cineDots"></div>
+    <div class="cine-ctrl">
+      <button class="btn btn-line-light" id="cinePrev"><svg class="ico-rev"><use href="#i-arrow"/></svg><span class="lbl" data-en="Previous">السابق</span></button>
+      <button class="btn btn-light" id="cinePlay" aria-label="Play/Pause"><svg id="cinePlayIco"><use href="#i-pause"/></svg></button>
+      <button class="btn btn-line-light" id="cineNext"><span class="lbl" data-en="Next">التالي</span><svg class="ico-dir"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/scenes.js?v=21"></script>
+<script src="js/mascot.js?v=21"></script>
+<script src="js/data.js?v=21"></script>
+<script src="js/agents-data.js?v=21"></script>
+<script src="js/i18n.js?v=21"></script>
+<script src="js/app.js?v=21"></script>
+<script src="js/centers.js?v=21"></script>
+<script src="js/router.js?v=21"></script>
+</body>
+</html>
